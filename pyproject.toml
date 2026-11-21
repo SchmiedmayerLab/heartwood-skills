@@ -37,6 +37,13 @@ dev = [
     "vulture>=2.16",
 ]
 
+[tool.uv]
+# Version updates wait seven days after a release, matching the Dependabot cooldown.
+# To admit a security fix younger than seven days, add
+# `exclude-newer-package = { <package> = "<UTC time after its release>" }` with a comment naming
+# the advisory and a removal date, then run `uv lock --upgrade-package <package>`.
+exclude-newer = "7 days"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/heartwood_skill_catalog"]
 

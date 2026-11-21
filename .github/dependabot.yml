@@ -11,12 +11,20 @@ multi-ecosystem-groups:
   weekly-dependencies:
     schedule:
       interval: "weekly"
+# Version updates wait seven days after a release, matching uv's exclude-newer in pyproject.toml.
+# Security updates for actions are not delayed. For uv, a fix younger than seven days needs an
+# exclude-newer-package entry, see pyproject.toml.
 updates:
+  # Actions are pinned by commit with the version as a comment; Dependabot updates both.
   - package-ecosystem: "github-actions"
     directory: "/"
     patterns: ["*"]
     multi-ecosystem-group: "weekly-dependencies"
+    cooldown:
+      default-days: 7
   - package-ecosystem: "uv"
     directory: "/"
     patterns: ["*"]
     multi-ecosystem-group: "weekly-dependencies"
+    cooldown:
+      default-days: 7
