@@ -12,10 +12,9 @@ SPDX-License-Identifier: MIT
 
 [![Build and Test](https://github.com/SchmiedmayerLab/heartwood-skills/actions/workflows/main-validation.yml/badge.svg)](https://github.com/SchmiedmayerLab/heartwood-skills/actions/workflows/main-validation.yml)
 [![CodeQL](https://github.com/SchmiedmayerLab/heartwood-skills/actions/workflows/codeql.yml/badge.svg)](https://github.com/SchmiedmayerLab/heartwood-skills/actions/workflows/codeql.yml)
+[![Codecov](https://codecov.io/gh/SchmiedmayerLab/heartwood-skills/branch/main/graph/badge.svg)](https://codecov.io/gh/SchmiedmayerLab/heartwood-skills)
 [![REUSE status](https://api.reuse.software/badge/github.com/SchmiedmayerLab/heartwood-skills)](https://api.reuse.software/info/github.com/SchmiedmayerLab/heartwood-skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
-
-[Stable Heartwood Documentation](https://schmiedmayerlab.github.io/heartwood/) · [Prerelease Heartwood Documentation](https://schmiedmayerlab.github.io/heartwood/preview/)
 
 Heartwood Skills is the curated source for reusable biomedical-research workflows used by [Heartwood](https://github.com/SchmiedmayerLab/heartwood).
 Each Skill directory follows the [Agent Skills specification](https://agentskills.io/specification) and loads through the public OpenHands Skill interface.
@@ -42,7 +41,15 @@ Repository review does not constitute institutional approval for controlled data
 ## Contribute a Skill
 
 Start with the [Heartwood Skill contribution documentation](https://schmiedmayerlab.github.io/heartwood/preview/contribute/skills/) and the organization [contribution guidelines](https://github.com/SchmiedmayerLab/.github/blob/main/CONTRIBUTING.md).
-Use synthetic fixtures only.
+Open issues with the shared organization issue forms and include:
+
+- New Skill: the research use case, required capabilities, data boundaries and synthetic validation.
+- Catalog improvement: the validation, packaging or automation problem, the existing standard or maintained dependency that should own the behavior (such as Agent Skills, OpenHands, TUF or GitHub), and observable acceptance criteria for security, compatibility and testing.
+- Skill problem: the Skill name, revision, expected result and steps to reproduce with synthetic data.
+- Runtime and installation problems: file them in [Heartwood](https://github.com/SchmiedmayerLab/heartwood/issues).
+- Security reports: submit them privately through the repository's Security tab.
+
+Use synthetic data in reports and fixtures.
 
 Install [uv](https://docs.astral.sh/uv/), then run:
 
