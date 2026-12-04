@@ -6,46 +6,60 @@
 # SPDX-License-Identifier: MIT
 #
 
-name: Catalog Improvement
-description: Propose a change to catalog validation, packaging, or repository automation.
-title: ""
+name: Catalog improvement
+description: Propose a change to catalog validation, packaging or repository automation.
+title: "Replace this title with a descriptive title."
 labels: ["enhancement"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to suggest a catalog improvement!
   - type: textarea
     id: problem
     attributes:
       label: Problem
-      description: Describe the repository, validation, or catalog-generation problem to solve.
+      description: Please describe the repository, validation or catalog-generation problem to solve.
+      placeholder: A description of the problem the change will address.
     validations:
       required: true
   - type: textarea
     id: solution
     attributes:
-      label: Proposed Change
-      description: Describe the contract and expected outcome without prescribing unnecessary implementation detail.
+      label: Solution
+      description: Please describe the contract and expected outcome without unnecessary implementation detail.
+      placeholder: A clear and concise description of the change and its outcome.
     validations:
       required: true
   - type: textarea
     id: reuse
     attributes:
-      label: Existing Standards or Dependencies
+      label: Existing standards or dependencies
       description: >-
-        Identify Agent Skills, OpenHands, TUF, GitHub, or another maintained dependency
-        that should own the behavior.
+        Please identify Agent Skills, OpenHands, TUF, GitHub or another maintained dependency that
+        should own the behavior.
+      placeholder: The standard or dependency that should own the behavior.
     validations:
       required: true
   - type: textarea
     id: acceptance
     attributes:
-      label: Acceptance Criteria
-      description: List observable security, compatibility, and test outcomes.
+      label: Acceptance criteria
+      description: Please list observable security, compatibility and test outcomes.
+      placeholder: Observable outcomes that show the change works.
     validations:
       required: true
+  - type: textarea
+    id: additionalcontext
+    attributes:
+      label: Additional context
+      description: Please provide any additional context that might be relevant.
+      placeholder: Any additional context, such as related Heartwood issues or releases.
   - type: checkboxes
     id: terms
     attributes:
       label: Code of Conduct
-      description: By submitting this issue, you agree to follow our [Code of Conduct](https://github.com/SchmiedmayerLab/.github/blob/main/CODE_OF_CONDUCT.md) and [Contributing Guidelines](https://github.com/SchmiedmayerLab/heartwood-skills/blob/main/CONTRIBUTING.md).  # yamllint disable-line rule:line-length
+      description: By submitting this issue, you agree to follow our [Code of Conduct](https://github.com/SchmiedmayerLab/.github/blob/main/CODE_OF_CONDUCT.md) and [Contributing Guidelines](https://github.com/SchmiedmayerLab/.github/blob/main/CONTRIBUTING.md)  # yamllint disable-line rule:line-length
       options:
-        - label: I agree to follow the Code of Conduct and Contributing Guidelines.
+        - label: I agree to follow this project's Code of Conduct and Contributing Guidelines
           required: true

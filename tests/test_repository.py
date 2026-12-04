@@ -18,6 +18,9 @@ _FORM_TYPES = {"checkboxes", "dropdown", "input", "markdown", "textarea", "uploa
 _TOP_LEVEL_KEYS = {"assignees", "body", "description", "labels", "name", "title"}
 _ELEMENT_KEYS = {"attributes", "id", "type", "validations"}
 _FIELD_ID = re.compile(r"^[A-Za-z0-9_-]+$")
+_REPOSITORY_LABELS = {"bug", "enhancement"}
+_CODE_OF_CONDUCT = "https://github.com/SchmiedmayerLab/.github/blob/main/CODE_OF_CONDUCT.md"
+_CONTRIBUTING = "https://github.com/SchmiedmayerLab/.github/blob/main/CONTRIBUTING.md"
 
 
 def _load_yaml_mapping(path: Path) -> dict[str, object]:
@@ -126,6 +129,84 @@ def test_issue_template_chooser_configuration_is_valid() -> None:
         assert link["url"].startswith("https://")
 
 
+def test_issue_forms_use_repository_labels_and_the_organization_agreement() -> None:
+    forms = sorted(path for path in _ISSUE_TEMPLATE_ROOT.glob("*.yml") if path.name != "config.yml")
+    assert {path.stem for path in forms} == {
+        "catalog_improvement",
+        "skill_problem",
+        "skill_proposal",
+    }
+
+    for path in forms:
+        form = _load_yaml_mapping(path)
+        labels = form.get("labels")
+        assert isinstance(labels, list)
+        assert labels
+        assert set(labels) <= _REPOSITORY_LABELS, f"{path} uses a label the repository lacks"
+
+        body = form.get("body")
+        assert isinstance(body, list)
+        terms = body[-1]
+        assert isinstance(terms, dict)
+        assert terms.get("id") == "terms"
+        assert terms.get("type") == "checkboxes"
+        attributes = terms.get("attributes")
+        assert isinstance(attributes, dict)
+        description = attributes.get("description")
+        assert isinstance(description, str)
+        assert _CODE_OF_CONDUCT in description
+        assert _CONTRIBUTING in description
+        options = attributes.get("options")
+        assert isinstance(options, list)
+        assert len(options) == 1
+        assert isinstance(options[0], dict)
+        assert options[0].get("required") is True
+
+
+def test_skill_proposal_asks_for_skill_specific_fields() -> None:
+    form = _load_yaml_mapping(_ISSUE_TEMPLATE_ROOT / "skill_proposal.yml")
+    body = form.get("body")
+    assert isinstance(body, list)
+    required = {
+        element.get("id")
+        for element in body
+        if isinstance(element, dict)
+        and isinstance(element.get("validations"), dict)
+        and element["validations"].get("required") is True
+    }
+    assert {"use-case", "capabilities", "data-boundaries", "validation", "license"} <= required
+
+
+def test_pull_request_template_follows_the_organization_template() -> None:
+    template = Path(".github/pull_request_template.md").read_text(encoding="utf-8")
+    headings = [line for line in template.splitlines() if line.startswith("### ")]
+    assert headings == [
+        "### :recycle: Current situation & Problem",
+        "### :gear: Release Notes",
+        "### :books: Documentation",
+        "### :microscope: Skill Review",
+        "### :white_check_mark: Testing",
+        "### Code of Conduct & Contributing Guidelines",
+    ]
+    agreement = template.split("### Code of Conduct & Contributing Guidelines", 1)[1]
+    assert "By creating and submitting this pull request, you agree to follow our" in agreement
+    assert _CODE_OF_CONDUCT in agreement
+    assert _CONTRIBUTING in agreement
+    assert "- [ ] I agree to follow the" in agreement
+
+
+def _step_using(steps: list[object], action: str) -> dict[str, object]:
+    matches = [
+        step
+        for step in steps
+        if isinstance(step, dict) and str(step.get("uses", "")).startswith(action)
+    ]
+    assert len(matches) == 1, f"expected one {action} step"
+    step = matches[0]
+    assert isinstance(step, dict)
+    return step
+
+
 def test_identity_tokens_are_isolated_from_repository_code() -> None:
     python = _load_workflow_mapping(Path(".github/workflows/python.yml"))
     python_jobs = python.get("jobs")
@@ -136,6 +217,18 @@ def test_identity_tokens_are_isolated_from_repository_code() -> None:
     assert isinstance(coverage, dict)
     assert quality.get("permissions") == {"contents": "read"}
     assert coverage.get("permissions") == {"contents": "read", "id-token": "write"}
+    coverage_steps = coverage.get("steps")
+    assert isinstance(coverage_steps, list)
+    assert all(isinstance(step, dict) and "run" not in step for step in coverage_steps)
+    checkout = _step_using(coverage_steps, "actions/checkout@")
+    checkout_inputs = checkout.get("with")
+    assert isinstance(checkout_inputs, dict)
+    assert checkout_inputs.get("persist-credentials") == "false"
+    upload = _step_using(coverage_steps, "codecov/codecov-action@")
+    upload_inputs = upload.get("with")
+    assert isinstance(upload_inputs, dict)
+    assert upload_inputs.get("disable_search") == "true"
+    assert upload_inputs.get("plugins") == "noop"
 
     candidate = _load_workflow_mapping(Path(".github/workflows/catalog-candidate.yml"))
     assert candidate.get("permissions") == {"contents": "read"}
