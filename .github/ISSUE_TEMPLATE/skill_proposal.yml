@@ -1,0 +1,86 @@
+#
+# This source file is part of the Heartwood Skills open-source project
+#
+# SPDX-FileCopyrightText: 2026 Stanford University and the project authors (see CONTRIBUTORS.md)
+#
+# SPDX-License-Identifier: MIT
+#
+
+name: Research Skill proposal
+description: Propose a reusable biomedical-research workflow for the curated catalog.
+title: "Replace this title with a descriptive title."
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing a Skill! Use synthetic examples only and do not include credentials,
+        participant-level data or private platform evidence.
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Research use case
+      description: Please describe the recurring research task and who would use the Skill.
+      placeholder: The bounded workflow, not a one-time project request.
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow
+      description: >-
+        Please describe the expected inputs, outputs and steps, and the decisions that stay with
+        the researcher.
+      placeholder: Inputs, outputs, steps and the conditions where the Skill should stop.
+    validations:
+      required: true
+  - type: textarea
+    id: capabilities
+    attributes:
+      label: Declared capabilities
+      description: >-
+        Please list the tools, file access, network access, scripts, dependencies and supported
+        platforms the Skill needs.
+      placeholder: Tools, file access, network access, scripts, dependencies and platforms.
+    validations:
+      required: true
+  - type: textarea
+    id: data-boundaries
+    attributes:
+      label: Data boundaries
+      description: Please describe the dataset types the Skill may read and the outputs it may produce.
+      placeholder: For example, OMOP-like tables in, aggregate counts with a minimum cell size out.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Synthetic validation
+      description: Please describe the synthetic fixtures, expected outputs, boundary cases and research review needed.
+      placeholder: Synthetic fixtures, expected outputs and boundary cases.
+    validations:
+      required: true
+  - type: textarea
+    id: license
+    attributes:
+      label: License
+      description: >-
+        Please state the license of the proposed content and of any third-party material it
+        includes. Curated Skills are published under the MIT license.
+      placeholder: Original work under MIT, or the source and license of included material.
+    validations:
+      required: true
+  - type: textarea
+    id: additionalcontext
+    attributes:
+      label: Additional context
+      description: Please provide any additional context that might be relevant.
+      placeholder: Any additional context, such as related Heartwood issues or releases.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct
+      description: By submitting this issue, you agree to follow our [Code of Conduct](https://github.com/SchmiedmayerLab/.github/blob/main/CODE_OF_CONDUCT.md) and [Contributing Guidelines](https://github.com/SchmiedmayerLab/.github/blob/main/CONTRIBUTING.md)  # yamllint disable-line rule:line-length
+      options:
+        - label: I agree to follow this project's Code of Conduct and Contributing Guidelines
+          required: true

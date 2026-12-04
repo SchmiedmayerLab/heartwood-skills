@@ -44,7 +44,7 @@ Heartwood owns acquisition, installation, runtime policy, interface behavior, an
 
 ## Pull Requests
 
-Use the organization's issue and pull request templates.
+Use this repository's issue forms and pull-request template. They follow the organization templates and add the Skill-specific fields and the Skill review.
 Link the catalog issue and any related Heartwood runtime issue.
 For Skill reviews, check the declared capabilities, platforms and data access against the package and record the synthetic validation results.
 Keep titles, descriptions, and commit messages compact and natural.

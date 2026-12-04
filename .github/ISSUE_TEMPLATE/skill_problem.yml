@@ -1,0 +1,63 @@
+#
+# This source file is part of the Heartwood Skills open-source project
+#
+# SPDX-FileCopyrightText: 2026 Stanford University and the project authors (see CONTRIBUTORS.md)
+#
+# SPDX-License-Identifier: MIT
+#
+
+name: Skill problem
+description: Report incorrect or unsafe behavior in an existing curated Skill.
+title: "Replace this title with a descriptive title."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a Skill problem! Use synthetic inputs only.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: Please provide the Skill name and version, plus the immutable digest or Heartwood release when known.
+      placeholder: aggregate-export 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Please describe the incorrect result, instruction, boundary or validation behavior.
+      placeholder: A clear and concise description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Please provide minimal steps and synthetic inputs that reproduce the problem.
+      placeholder: Steps and synthetic inputs.
+    validations:
+      required: true
+  - type: textarea
+    id: expectedbehavior
+    attributes:
+      label: Expected behavior
+      description: Please describe the outcome or safeguard you expected.
+      placeholder: A clear and concise description of what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: additionalcontext
+    attributes:
+      label: Additional context
+      description: Please include the Heartwood version and platform when they affect the result.
+      placeholder: Heartwood version, platform and any other relevant context.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct
+      description: By submitting this issue, you agree to follow our [Code of Conduct](https://github.com/SchmiedmayerLab/.github/blob/main/CODE_OF_CONDUCT.md) and [Contributing Guidelines](https://github.com/SchmiedmayerLab/.github/blob/main/CONTRIBUTING.md)  # yamllint disable-line rule:line-length
+      options:
+        - label: I agree to follow this project's Code of Conduct and Contributing Guidelines
+          required: true

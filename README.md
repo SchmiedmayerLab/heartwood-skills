@@ -41,14 +41,14 @@ Repository review does not constitute institutional approval for controlled data
 ## Contribute a Skill
 
 Start with the [Heartwood Skill contribution documentation](https://schmiedmayerlab.github.io/heartwood/preview/contribute/skills/) and the organization [contribution guidelines](https://github.com/SchmiedmayerLab/.github/blob/main/CONTRIBUTING.md).
-Open issues with the shared organization issue forms and include:
+Open an issue with one of the repository's [issue forms](https://github.com/SchmiedmayerLab/heartwood-skills/issues/new/choose):
 
-- New Skill: the research use case, required capabilities, data boundaries and synthetic validation.
-- Catalog improvement: the validation, packaging or automation problem, the existing standard or maintained dependency that should own the behavior (such as Agent Skills, OpenHands, TUF or GitHub), and observable acceptance criteria for security, compatibility and testing.
-- Skill problem: the Skill name, revision, expected result and steps to reproduce with synthetic data.
-- Runtime and installation problems: file them in [Heartwood](https://github.com/SchmiedmayerLab/heartwood/issues).
-- Security reports: submit them privately through the repository's Security tab.
+- Research Skill proposal: the research use case, workflow, declared capabilities, data boundaries, synthetic validation and license.
+- Catalog improvement: the validation, packaging or automation problem, the standard or maintained dependency that should own the behavior, and acceptance criteria.
+- Skill problem: the Skill and version, the problem, and a reproduction with synthetic inputs.
 
+Report runtime and installation problems in [Heartwood](https://github.com/SchmiedmayerLab/heartwood/issues) and security problems privately through the repository's Security tab.
+Pull requests use the repository's template, which adds a Skill review to the organization template.
 Use synthetic data in reports and fixtures.
 
 Install [uv](https://docs.astral.sh/uv/), then run:
