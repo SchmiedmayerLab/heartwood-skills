@@ -2430,7 +2430,7 @@ wheels = [
 
 [[package]]
 name = "openhands-sdk"
-version = "1.64.1"
+version = "1.66.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "agent-client-protocol" },
@@ -2454,9 +2454,9 @@ dependencies = [
     { name = "tree-sitter-bash" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/06/22/b504f77e5109ba0280d7d2e934cc8244fafb106ae8f3538435fa2521bf39/openhands_sdk-1.64.1.tar.gz", hash = "sha256:c55810adb95a567608f1cc7bcc61a07d1cdd13dbb01fbe6865d303879ee7671f", size = 887677, upload-time = "2026-11-25T12:28:00.118Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/74/b8/c7f1c3b4bc85c63b04626da9138a3aada746bc96cec2b3c4c47183c92790/openhands_sdk-1.66.0.tar.gz", hash = "sha256:871aff07053843ed549a16b7446ec0cfe6f553676132b7c1998b2313909dd55b", size = 890830, upload-time = "2026-12-02T14:40:21.065Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a8/1e/204dce9c90bca7ac68d6a789d67f8b223b385c1c4c6f5e3f587b185f2f92/openhands_sdk-1.64.1-py3-none-any.whl", hash = "sha256:ab4c18cb62ea7de8845ade2149bf2c1caeeba68458c98996bb300bc7d9182e5b", size = 1046034, upload-time = "2026-11-25T12:27:55.745Z" },
+    { url = "https://files.pythonhosted.org/packages/c8/b0/cbd689ffa759d0f960dd0d128a2f77d77d6d274bb429d5abc5096540114a/openhands_sdk-1.66.0-py3-none-any.whl", hash = "sha256:c9c04c1d01790bbb2464cc7de6f9b466960634896a96f9ee9d2428ab7c1191d7", size = 1049348, upload-time = "2026-12-02T14:40:15.233Z" },
 ]
 
 [[package]]
