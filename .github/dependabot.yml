@@ -22,6 +22,7 @@ updates:
     multi-ecosystem-group: "weekly-dependencies"
     cooldown:
       default-days: 7
+      exclude: ["SchmiedmayerLab/*"]
   - package-ecosystem: "uv"
     directory: "/"
     patterns: ["*"]
