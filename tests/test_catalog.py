@@ -130,6 +130,7 @@ def test_all_curated_skills_load_through_openhands_with_complete_resources() -> 
         "aggregate-export",
         "baseline-model",
         "omop-cohort-summary",
+        "research-delegation",
         "workload-prediction",
     }
     assert inspected["aggregate-export"].policy.entrypoint == "scripts/run.py"
@@ -141,6 +142,13 @@ def test_all_curated_skills_load_through_openhands_with_complete_resources() -> 
     assert "reference" in {item.role for item in inspected["baseline-model"].files}
     assert all(item.sha256 != "0" * 64 for skill in inspected.values() for item in skill.files)
     assert inspected["workload-prediction"].allowed_tools == ()
+    delegation = inspected["research-delegation"]
+    assert delegation.allowed_tools == ()
+    assert delegation.policy.entrypoint is None
+    assert delegation.policy.dataset_types == ("task-metadata",)
+    assert delegation.policy.phi_risk == "none"
+    assert delegation.policy.requires_network is False
+    assert [(item.path, item.role) for item in delegation.files] == [("SKILL.md", "definition")]
     assert all(
         skill.allowed_tools == ("terminal",)
         for skill in inspected.values()
