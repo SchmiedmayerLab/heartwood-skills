@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "allowed": {"const": true},
+        "blocked": {"const": false},
+        "decision": {"const": "approved"}
+      },
+      "required": ["allowed", "blocked", "decision"]
+    },
+    {
+      "properties": {
+        "allowed": {"const": false},
+        "blocked": {"const": true},
+        "decision": {"const": "blocked"}
+      },
+      "required": ["allowed", "blocked", "decision"]
+    }
+  ],
+  "properties": {
+    "allowed": {"type": "boolean"},
+    "audit_entry": {
+      "additionalProperties": false,
+      "properties": {
+        "boundary_scope": {
+          "enum": ["local_sandbox", "deidentified_export", "external_tool"],
+          "type": "string"
+        },
+        "dataset_mode": {
+          "enum": ["synthetic", "deidentified", "restricted"],
+          "type": "string"
+        },
+        "decision": {
+          "enum": ["approved", "blocked"],
+          "type": "string"
+        },
+        "entry_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "finding_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "payload_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "policy_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "previous_entry_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "redacted_field_types": {
+          "items": {
+            "enum": [
+              "mrn",
+              "ssn_or_national_id",
+              "email",
+              "phone",
+              "exact_date",
+              "street_address",
+              "person_name",
+              "ip_address",
+              "direct_identifier_key"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "heartwood.phi-audit-record.v1"
+        },
+        "sequence": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "skill_id": {
+          "const": "heartwood.research.phi-boundary-audit-guard"
+        },
+        "timestamp_utc": {
+          "minLength": 20,
+          "type": "string"
+        },
+        "tool_name": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "boundary_scope",
+        "dataset_mode",
+        "decision",
+        "entry_sha256",
+        "finding_count",
+        "payload_sha256",
+        "policy_version",
+        "previous_entry_sha256",
+        "reason",
+        "redacted_field_types",
+        "schema_version",
+        "sequence",
+        "skill_id",
+        "timestamp_utc",
+        "tool_name"
+      ],
+      "type": "object"
+    },
+    "blocked": {"type": "boolean"},
+    "boundary_scope": {
+      "enum": ["local_sandbox", "deidentified_export", "external_tool"],
+      "type": "string"
+    },
+    "dataset_mode": {
+      "enum": ["synthetic", "deidentified", "restricted"],
+      "type": "string"
+    },
+    "decision": {
+      "enum": ["approved", "blocked"],
+      "type": "string"
+    },
+    "findings": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "enum": [
+              "mrn",
+              "ssn_or_national_id",
+              "email",
+              "phone",
+              "exact_date",
+              "street_address",
+              "person_name",
+              "ip_address",
+              "direct_identifier_key"
+            ],
+            "type": "string"
+          },
+          "field_path": {"minLength": 1, "type": "string"},
+          "redacted_preview": {"minLength": 1, "type": "string"},
+          "rule_id": {"minLength": 1, "type": "string"}
+        },
+        "required": ["category", "field_path", "redacted_preview", "rule_id"],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "policy_version": {"minLength": 1, "type": "string"},
+    "reason": {"minLength": 1, "type": "string"},
+    "redacted_field_types": {
+      "items": {
+        "enum": [
+          "mrn",
+          "ssn_or_national_id",
+          "email",
+          "phone",
+          "exact_date",
+          "street_address",
+          "person_name",
+          "ip_address",
+          "direct_identifier_key"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sanitized_arguments": {"type": "object"},
+    "schema_version": {"const": "heartwood.skill-output.v1"},
+    "skill_id": {"const": "heartwood.research.phi-boundary-audit-guard"},
+    "tool_name": {"minLength": 1, "type": "string"}
+  },
+  "required": [
+    "allowed",
+    "audit_entry",
+    "blocked",
+    "boundary_scope",
+    "dataset_mode",
+    "decision",
+    "findings",
+    "policy_version",
+    "reason",
+    "redacted_field_types",
+    "sanitized_arguments",
+    "schema_version",
+    "skill_id",
+    "tool_name"
+  ],
+  "type": "object"
+}

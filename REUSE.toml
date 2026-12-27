@@ -15,6 +15,7 @@ path = [
     "fixtures/synthetic/omop-like/condition_occurrence.csv",
     "fixtures/synthetic/omop-like/person.csv",
     "skills/aggregate-export/assets/output-schema.json",
+    "skills/phi-boundary-audit-guard/assets/output-schema.json",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Stanford University and the project authors (see CONTRIBUTORS.md)"

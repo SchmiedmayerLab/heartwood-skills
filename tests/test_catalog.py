@@ -130,6 +130,7 @@ def test_all_curated_skills_load_through_openhands_with_complete_resources() -> 
         "aggregate-export",
         "baseline-model",
         "omop-cohort-summary",
+        "phi-boundary-audit-guard",
         "workload-prediction",
     }
     assert inspected["aggregate-export"].policy.entrypoint == "scripts/run.py"
@@ -150,6 +151,7 @@ def test_all_curated_skills_load_through_openhands_with_complete_resources() -> 
     assert inspected["aggregate-export"].policy.phi_risk == "none"
     assert inspected["baseline-model"].policy.phi_risk == "reads-phi"
     assert inspected["omop-cohort-summary"].policy.phi_risk == "reads-phi"
+    assert inspected["phi-boundary-audit-guard"].policy.phi_risk == "reads-phi"
 
 
 def test_catalog_build_is_deterministic_and_archives_the_complete_skill_tree(
@@ -753,7 +755,7 @@ def test_cli_validates_and_builds_catalog(
         )
         == 0
     )
-    assert "Built 4 Skill targets" in capsys.readouterr().out
+    assert "Built 5 Skill targets" in capsys.readouterr().out
 
 
 def test_empty_skill_root_is_rejected(tmp_path: Path) -> None:
