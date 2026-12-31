@@ -761,7 +761,15 @@ def test_cli_validates_and_builds_catalog(
         )
         == 0
     )
-    assert "Built 4 Skill targets" in capsys.readouterr().out
+    expected = {path.parent.name for path in skills.glob("*/SKILL.md")}
+    document = CatalogDocument.model_validate_json((output / "catalog.json").read_bytes())
+    assert "research-delegation" in expected
+    assert {entry.name for entry in document.entries} == expected
+    for entry in document.entries:
+        assert (
+            hashlib.sha256((output / entry.target).read_bytes()).hexdigest() == entry.archive_sha256
+        )
+    assert f"Built {len(expected)} Skill targets" in capsys.readouterr().out
 
 
 def test_empty_skill_root_is_rejected(tmp_path: Path) -> None:
