@@ -43,6 +43,8 @@ dev = [
 # `exclude-newer-package = { <package> = "<UTC time after its release>" }` with a comment naming
 # the advisory and a removal date, then run `uv lock --upgrade-package <package>`.
 exclude-newer = "7 days"
+# Pillow 13.1.0 (released 2027-01-02) fixes GHSA-rr9w-vmjp-9cg9. Remove this entry after 2027-01-09.
+exclude-newer-package = { pillow = "2027-01-02T10:00:00Z" }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/heartwood_skill_catalog"]
